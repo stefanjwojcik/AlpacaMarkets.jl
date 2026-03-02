@@ -2,7 +2,6 @@
 name = "alpaca-trading-mcp"
 version = "0.1.0"
 description = "MCP server for Alpaca Markets trading + congressional disclosure tracking"
-readme = "README.md"
 requires-python = ">=3.10"
 license = { text = "MIT" }
 dependencies = [

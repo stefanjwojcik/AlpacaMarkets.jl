@@ -223,8 +223,10 @@ def close_all_positions(cancel_orders: bool = True) -> list[dict]:
     responses = _alpaca().trading.close_all_positions(cancel_orders=cancel_orders)
     results = []
     for r in responses:
+        order = getattr(r, "order", None)
         results.append({
-            "symbol": getattr(r, "symbol", ""),
+            "symbol": order.symbol if order else getattr(r, "symbol", ""),
+            "order_id": str(order.id) if order else None,
             "status": str(getattr(r, "status", "")),
         })
     return results
@@ -520,6 +522,7 @@ def get_stock_bars(
         end: ISO 8601 end datetime (defaults to now).
         limit: Maximum number of bars.
     """
+    from alpaca.data.enums import Adjustment
     from alpaca.data.requests import StockBarsRequest
     from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
 
@@ -545,7 +548,7 @@ def get_stock_bars(
         start=start,
         end=end,
         limit=limit,
-        adjustment="all",
+        adjustment=Adjustment.ALL,
     )
     bars = _alpaca().stock_data.get_stock_bars(req)
     bar_list = bars.get(symbol.upper(), bars.get(symbol, []))
