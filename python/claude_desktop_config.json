@@ -1,0 +1,16 @@
+{
+  "_comment": "Add the 'alpaca-trading' block to mcpServers in your Claude Desktop config.",
+  "_config_path_mac": "~/Library/Application Support/Claude/claude_desktop_config.json",
+  "_config_path_windows": "%APPDATA%\\Claude\\claude_desktop_config.json",
+  "mcpServers": {
+    "alpaca-trading": {
+      "command": "uvx",
+      "args": ["--from", "alpaca-trading-mcp", "alpaca-mcp-server"],
+      "env": {
+        "ALPACA_API_KEY": "YOUR_API_KEY",
+        "ALPACA_SECRET_KEY": "YOUR_SECRET_KEY",
+        "ALPACA_PAPER": "true"
+      }
+    }
+  }
+}
